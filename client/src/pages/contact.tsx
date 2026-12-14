@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { useSearch } from "wouter";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Loader2 } from "lucide-react";
 import { Smile } from "@/components/brand/smile";
@@ -7,8 +8,8 @@ import { Seo } from "@/components/brand/seo";
 
 const KINDS = [
   { id: "sprint", label: "A one-week sprint ($7.5k)", color: "#0A9BE0", activeFill: "#0B5CAB" },
-  { id: "day", label: "A single-day build or sprint", color: "#3FA535", activeFill: "#1B6346" },
-  { id: "partner", label: "An ongoing partner (starts $15k/mo)", color: "#FE299E", activeFill: "#FE299E" },
+  { id: "day", label: "A single-day build ($1,500)", color: "#3FA535", activeFill: "#1B6346" },
+  { id: "partner", label: "A monthly retainer (flexible)", color: "#FE299E", activeFill: "#FE299E" },
   { id: "build", label: "A custom build", color: "#0A9BE0", activeFill: "#0B5CAB" },
   { id: "products", label: "Questions about your products", color: "#3FA535", activeFill: "#1B6346" },
   { id: "hello", label: "Just saying hi", color: "#111827", activeFill: "#111827" },
@@ -22,7 +23,19 @@ const ACCESS_KEY =
   "0a997a5d-fccb-46f4-bc7b-7df7ec33d90d";
 
 export default function Contact() {
-  const [kind, setKind] = useState("sprint");
+  const search = useSearch();
+  const [kind, setKind] = useState(() => {
+    if (typeof window === "undefined") return "sprint";
+    const param = new URLSearchParams(window.location.search).get("kind");
+    return param && KINDS.some((k) => k.id === param) ? param : "sprint";
+  });
+
+  useEffect(() => {
+    const param = new URLSearchParams(search).get("kind");
+    if (param && KINDS.some((k) => k.id === param)) {
+      setKind(param);
+    }
+  }, [search]);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -87,7 +100,7 @@ export default function Contact() {
     <div className="brand-canvas min-h-screen">
       <Seo
         title="Start a Project | Colon Hyphen Bracket : - ] — Principal Design & Architecture"
-        description="Book a one-week sprint ($7,500), single-day build, or embedded principal partner with Kyle Cyree at Colon Hyphen Bracket."
+        description="Book a single-day build ($1,500), a one-week sprint ($7,500), or a flexible monthly retainer with Kyle Cyree at Colon Hyphen Bracket."
         path="/contact"
         image="/images/og/og-contact.jpg"
       />
@@ -109,7 +122,7 @@ export default function Contact() {
             </h1>
             <FadeUp delay={0.3}>
               <p className="mt-8 sm:mt-10 text-lg sm:text-xl leading-relaxed text-[#111827]/75 max-w-[36ch]">
-                Whether you need a one-week sprint, a single-day build, an embedded partner, or have questions about our tools—I read every note and reply personally, usually within a day.
+                Whether you need a one-week sprint, a single-day build, a monthly retainer, or have questions about our tools—I read every note and reply personally, usually within a day.
               </p>
 
               <div className="mt-6 sm:mt-7 p-5 rounded-2xl bg-[#F3EEE6] border border-[#111827]/10 max-w-[38ch]">
@@ -198,24 +211,34 @@ export default function Contact() {
                   {state === "error" && (
                     <p className="text-lg text-[#D9264A]">{error}. You can always email us directly.</p>
                   )}
-                  <motion.button
-                    whileHover={{ y: -3 }}
-                    whileTap={{ scale: 0.97 }}
-                    type="submit"
-                    disabled={state === "sending"}
-                    className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#FE299E] hover:bg-[#111827] text-white text-lg font-semibold cursor-pointer disabled:opacity-60 shadow-[0_10px_30px_-10px_rgba(254,41,158,0.6)] transition-all"
-                    data-testid="contact-page-submit"
-                  >
-                    {state === "sending" ? (
-                      <>
-                        <Loader2 className="w-5 h-5 animate-spin" /> Sending…
-                      </>
-                    ) : (
-                      <>
-                        Send note <ArrowRight className="w-5 h-5" />
-                      </>
-                    )}
-                  </motion.button>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <motion.button
+                      whileHover={{ y: -3 }}
+                      whileTap={{ scale: 0.97 }}
+                      type="submit"
+                      disabled={state === "sending"}
+                      className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#FE299E] hover:bg-[#111827] text-white text-lg font-semibold cursor-pointer disabled:opacity-60 shadow-[0_10px_30px_-10px_rgba(254,41,158,0.6)] transition-all"
+                      data-testid="contact-page-submit"
+                    >
+                      {state === "sending" ? (
+                        <>
+                          <Loader2 className="w-5 h-5 animate-spin" /> Sending…
+                        </>
+                      ) : (
+                        <>
+                          Send note <ArrowRight className="w-5 h-5" />
+                        </>
+                      )}
+                    </motion.button>
+                    <a
+                      href="https://calendly.com/cubby-colonhyphenbracket/30min"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-6 py-4 rounded-full border-2 border-[#111827]/15 hover:border-[#111827] text-[#111827] text-lg font-semibold no-underline transition-colors"
+                    >
+                      Book a 30-min call <ArrowUpRight className="w-5 h-5 text-[#FE299E]" />
+                    </a>
+                  </div>
                 </motion.form>
               )}
             </AnimatePresence>

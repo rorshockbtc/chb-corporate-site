@@ -665,7 +665,7 @@ function PromoVideo() {
 const SUMMARY_CARDS: [CloseCardItem, CloseCardItem, CloseCardItem] = [
   {
     title: "Fixed Sprints",
-    body: "$7,500 one-week sprint or single-day build. No scope creep, no runaway retainers.",
+    body: "$1,500 single day or $7,500 one-week sprint. No scope creep, no runaway retainers.",
   },
   {
     title: "Direct to Kyle (Cubby)",

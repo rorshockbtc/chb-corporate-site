@@ -51,25 +51,28 @@ const WEEK = [
 
 const TIERS = [
   {
+    name: "The Day",
+    kind: "day",
+    price: "$1,500",
+    per: "one focused day",
+    body: "One day is often enough to ship a fix, a rebuilt page, or a working first version. Good for a first project together.",
+    cta: "Book a day",
+  },
+  {
     name: "The Sprint",
+    kind: "sprint",
     price: "$7,500",
     per: "one week, fixed scope",
-    body: "Go from a scary thesis to a working, deployed prototype and an architecture you can build on. You own every line.",
+    body: "A full rebuild, migration, or working prototype in five days, deployed, with an architecture you can build on. You own every line.",
     cta: "Book a sprint",
   },
   {
-    name: "The Partner",
-    price: "Starts at $15k",
-    per: "per month (fractional, ~10–25 hrs/wk)",
-    body: "A principal designer-architect embedded in your team: product direction, design system, and production code. Roughly half-time capacity over the month. Pause anytime.",
+    name: "The Retainer",
+    kind: "partner",
+    price: "Flexible",
+    per: "monthly, sized to your budget",
+    body: "Ongoing design and engineering for your product or site: new features, fixes, and a design system that keeps up. Bigger custom builds can be scoped by milestone. Pause anytime.",
     cta: "Start a conversation",
-  },
-  {
-    name: "The Build",
-    price: "Custom",
-    per: "by milestone or day rate",
-    body: "Turnkey products, data rooms, and custom platforms scoped honestly. We also do single-day build sprints and focused interventions for smaller teams.",
-    cta: "Scope a build",
   },
 ];
 
@@ -121,7 +124,7 @@ const FAQ = [
   },
   {
     q: "Do you do smaller or single-day builds?",
-    a: "Yes. $7,500 for a full week isn't a rigid floor. We regularly do single-day build sprints and focused interventions for early teams. Contact us for current day rates.",
+    a: "Yes. A single day is $1,500, and it's often enough to ship a fix or a working first version. Ongoing work can be a monthly retainer sized to your budget.",
   },
   {
     q: "Do you do design or engineering?",
@@ -140,7 +143,7 @@ const FAQ = [
 const STUDIO_CLOSE_CARDS: [CloseCardItem, CloseCardItem, CloseCardItem] = [
   {
     title: "Fixed Sprints",
-    body: "$7,500 one-week sprint or single-day build. Scoped honestly with zero telephone game.",
+    body: "$1,500 single day or $7,500 one-week sprint. Monthly retainers sized to your budget.",
   },
   {
     title: "Direct to Kyle (Cubby)",
@@ -159,7 +162,7 @@ export default function StudioPage() {
     <div className="brand-canvas min-h-screen">
       <Seo
         title="Studio | Colon Hyphen Bracket : - ] — One Principal Architect. No Handoffs."
-        description="From scary thesis to shipped production code in five days. Fixed one-week sprints ($7,500), embedded partnerships, and custom builds by principal designer-architect Kyle Cyree."
+        description="From scary thesis to shipped production code in five days. Single-day builds ($1,500), one-week sprints ($7,500), and flexible monthly retainers by principal designer-architect Kyle Cyree."
         path="/studio"
         image="/images/og/og-studio.jpg"
       />
@@ -396,7 +399,7 @@ export default function StudioPage() {
                 <div className="mt-4 sm:mt-6 font-display text-5xl sm:text-6xl font-bold tracking-tight">{t.price}</div>
                 <div className="text-base sm:text-lg text-[#111827]/55 mt-1">{t.per}</div>
                 <p className="mt-5 sm:mt-6 text-lg leading-relaxed text-[#111827]/75 flex-1">{t.body}</p>
-                <Link href="/contact" className="mt-6 sm:mt-8 link-swipe inline-flex items-center gap-2 min-h-[44px] text-lg font-semibold text-[#111827] no-underline self-start">
+                <Link href={`/contact?kind=${t.kind}`} className="mt-6 sm:mt-8 link-swipe inline-flex items-center gap-2 min-h-[44px] text-lg font-semibold text-[#111827] no-underline self-start">
                   {t.cta} <ArrowRight className="w-5 h-5 text-[#FE299E]" />
                 </Link>
               </FadeUp>
