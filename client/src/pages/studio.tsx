@@ -155,6 +155,27 @@ const STUDIO_CLOSE_CARDS: [CloseCardItem, CloseCardItem, CloseCardItem] = [
   },
 ];
 
+const STUDIO_QUOTES = [
+  {
+    quote:
+      "He'll dive in and help evolve your ideas into actionable plans and then he'll help create it with high focus on the craft of delivering those budding ideas. If you're considering a working relationship with Kyle, my recommendation would be that you make it happen.",
+    name: "Jeremy Smith",
+    role: "Strategic Product Leader · Managed Kyle directly",
+  },
+  {
+    quote:
+      "He is an excellent designer who is hard working and a great team player. Kyle is extremely passionate about solving clients' problems through creative design.",
+    name: "Brian Prince",
+    role: "Senior Software Engineer · UltraLinq Healthcare",
+  },
+  {
+    quote:
+      "Kyle has a tremendous acumen of business knowledge, specifically when it comes to marketing and operations. He is highly technical and his experience in startups makes him extremely resourceful, hard-working and operationally sound.",
+    name: "Tamer Salam",
+    role: "Fractional CFO & Strategic Finance Executive",
+  },
+];
+
 export default function StudioPage() {
   const [open, setOpen] = useState<number | null>(0);
 
@@ -180,11 +201,22 @@ export default function StudioPage() {
               screens and writes the code. Less telephone, more shipping.
             </p>
             <div className="lg:col-span-5 lg:justify-self-end self-end flex flex-col items-start gap-3">
-              <motion.div whileHover={{ y: -3, rotate: -1.5 }} whileTap={{ scale: 0.95 }} transition={{ type: "spring", stiffness: 420, damping: 14 }}>
-                <Link href="/contact" className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#FE299E] hover:bg-[#111827] text-white text-base sm:text-lg font-semibold no-underline shadow-[0_10px_30px_-10px_rgba(254,41,158,0.6)] transition-colors">
-                  Send me your problem <ArrowRight className="w-5 h-5" />
-                </Link>
-              </motion.div>
+              <div className="flex flex-wrap items-center gap-3">
+                <motion.div whileHover={{ y: -3, rotate: -1.5 }} whileTap={{ scale: 0.95 }} transition={{ type: "spring", stiffness: 420, damping: 14 }}>
+                  <Link href="/contact" className="inline-flex items-center gap-2.5 min-h-[44px] px-7 py-4 rounded-full bg-[#FE299E] hover:bg-[#111827] text-white text-base sm:text-lg font-semibold no-underline shadow-[0_10px_30px_-10px_rgba(254,41,158,0.6)] transition-colors">
+                    Send me your problem <ArrowRight className="w-5 h-5" />
+                  </Link>
+                </motion.div>
+                <a
+                  href="https://calendly.com/cubby-colonhyphenbracket/30min"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="studio-hero-calendly"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-6 py-4 rounded-full border-2 border-[#111827]/20 hover:border-[#111827] text-[#111827] text-base sm:text-lg font-semibold no-underline transition-colors"
+                >
+                  Book a 30-min call <ArrowUpRight className="w-5 h-5 text-[#FE299E]" />
+                </a>
+              </div>
               <a href="#how" className="link-swipe inline-flex items-center gap-2 min-h-[44px] text-base font-semibold text-[#111827]/75 no-underline">
                 See how it works <ArrowRight className="w-4 h-4 rotate-90 text-[#FE299E]" />
               </a>
@@ -481,6 +513,27 @@ export default function StudioPage() {
                 </Link>
               </div>
             </FadeUp>
+          </div>
+
+          <div
+            data-testid="studio-quotes"
+            className="mt-12 sm:mt-16 pt-10 border-t border-[#111827]/12 grid md:grid-cols-3 gap-8 md:gap-0 md:divide-x divide-[#111827]/12"
+          >
+            {STUDIO_QUOTES.map((q, i) => (
+              <FadeUp
+                key={q.name}
+                delay={i * 0.08}
+                className="flex flex-col justify-between gap-5 md:px-8 first:md:pl-0 last:md:pr-0"
+              >
+                <p className="text-base sm:text-[17px] leading-relaxed text-[#111827]/80">
+                  &ldquo;{q.quote}&rdquo;
+                </p>
+                <footer className="text-sm">
+                  <div className="font-semibold text-[#111827]">{q.name}</div>
+                  <div className="text-[#111827]/60 mt-0.5">{q.role}</div>
+                </footer>
+              </FadeUp>
+            ))}
           </div>
         </div>
       </section>
