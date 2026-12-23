@@ -5,7 +5,6 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { MotionConfig } from "framer-motion";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Analytics } from "@vercel/analytics/react";
 import { GA4Tracker } from "@/lib/ga4";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
@@ -81,7 +80,6 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Analytics />
         <GA4Tracker />
         <MotionConfig reducedMotion="user">
           <div className="min-h-screen bg-[#FAF8F5] text-[#111827] flex flex-col">

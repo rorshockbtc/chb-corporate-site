@@ -1,7 +1,9 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 
-const GA_ID = import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined;
+const GA_ID =
+  (import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined) ||
+  "G-WN3YMV8QMQ";
 
 declare global {
   interface Window {
@@ -35,6 +37,15 @@ export function trackPageView(path: string): void {
     page_path: path,
     page_location: window.location.href,
   });
+}
+
+export function trackEvent(
+  eventName: string,
+  params?: Record<string, string>
+): void {
+  if (!GA_ID || typeof window === "undefined") return;
+  initGA4();
+  window.gtag?.("event", eventName, params);
 }
 
 export function GA4Tracker() {

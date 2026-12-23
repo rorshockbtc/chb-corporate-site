@@ -7,6 +7,7 @@ import { RiseLines, FadeUp } from "@/components/brand/motion";
 import { PageClose, type CloseCardItem } from "@/components/brand/page-close";
 import { Seo } from "@/components/brand/seo";
 import { PRODUCT_COLORS } from "@/lib/product-colors";
+import { trackEvent } from "@/lib/ga4";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -211,6 +212,7 @@ export default function StudioPage() {
                   href="https://calendly.com/cubby-colonhyphenbracket/30min"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent("calendly_click", { location: "studio_hero" })}
                   data-testid="studio-hero-calendly"
                   className="inline-flex items-center gap-2 min-h-[44px] px-6 py-4 rounded-full border-2 border-[#111827]/20 hover:border-[#111827] text-[#111827] text-base sm:text-lg font-semibold no-underline transition-colors"
                 >

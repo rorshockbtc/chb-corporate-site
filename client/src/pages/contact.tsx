@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Loader2 } from "lucide-react";
 import { Smile } from "@/components/brand/smile";
 import { RiseLines, FadeUp } from "@/components/brand/motion";
 import { Seo } from "@/components/brand/seo";
+import { trackEvent } from "@/lib/ga4";
 
 const KINDS = [
   { id: "sprint", label: "A one-week sprint ($7.5k)", color: "#0A9BE0", activeFill: "#0B5CAB" },
@@ -234,6 +235,7 @@ export default function Contact() {
                       href="https://calendly.com/cubby-colonhyphenbracket/30min"
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackEvent("calendly_click", { location: "contact_page" })}
                       className="inline-flex items-center gap-2 px-6 py-4 rounded-full border-2 border-[#111827]/15 hover:border-[#111827] text-[#111827] text-lg font-semibold no-underline transition-colors"
                     >
                       Book a 30-min call <ArrowUpRight className="w-5 h-5 text-[#FE299E]" />
